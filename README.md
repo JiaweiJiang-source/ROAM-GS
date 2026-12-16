@@ -10,7 +10,6 @@ Jiawei Jiang¹, Haonan Zhou¹, Wendi Hu¹, Jiabei Hu¹, Yina Xiang¹, Kaiyue Zho
 
 [![arXiv](https://img.shields.io/badge/arXiv-2611.30802-B31B1B)](https://arxiv.org/abs/2611.30802)
 [![Project page](https://img.shields.io/badge/Project_page-ROAM--GS-684384)](https://roamgs.github.io/)
-[![Method](https://img.shields.io/badge/Method-Overview-397c83)](https://roamgs.github.io/#overview)
 
 [Installation](#installation) · [Datasets](#datasets) · [Run](#reconstruct-a-home) · [Evaluation](#evaluation) · [Video export](#export-an-mp4) · [Citation](#citation)
 
@@ -27,8 +26,6 @@ Jiawei Jiang¹, Haonan Zhou¹, Wendi Hu¹, Jiabei Hu¹, Yina Xiang¹, Kaiyue Zho
 </p>
 
 </div>
-
-ROAM-GS reconstructs a multi-room home from a limited number of RGB-D captures. The camera can cross a hallway without taking redundant images, then choose a view that reveals a new surface or fills a gap in the map.
 
 ## Installation
 
