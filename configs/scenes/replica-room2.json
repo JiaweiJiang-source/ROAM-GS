@@ -1,0 +1,48 @@
+{
+  "scene": {
+    "asset_up_axis": "z",
+    "camera_height": 1.5,
+    "has_missing_surface": false,
+    "mesh_path": "room_2/mesh.ply",
+    "navmesh_agent_height": 1.5,
+    "navmesh_agent_radius": 0.2,
+    "recompute_navmesh": true,
+    "scene_id": "scene.stage_config.json",
+    "scene_name": "replica/room2",
+    "world_up_axis": "y"
+  },
+  "initial_pose": {
+    "x": 0.2505728006362915,
+    "y": -1.0010654926300049,
+    "z": -0.56876540184021,
+    "yaw": 330.0,
+    "pitch": 0.0
+  },
+  "seed": 23,
+  "source_protocol": "replica10",
+  "registered_views": 80,
+  "registered_checkpoints": [
+    20,
+    40,
+    60,
+    80
+  ],
+  "replica_planner": "refine_v2",
+  "stage": {
+    "render_asset": "room_2/mesh.ply",
+    "semantic_descriptor_filename": "room_2/habitat/info_semantic.json",
+    "semantic_asset": "room_2/habitat/mesh_semantic.ply",
+    "nav_asset": "room_2/habitat/mesh_semantic.navmesh",
+    "up": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "front": [
+      0.0,
+      1.0,
+      0.0
+    ]
+  },
+  "reference_camera_sha256": "f59e9af6e64c8843d80abe1d85bb822601f229876c62a1d5710e3f8de93cbe95"
+}

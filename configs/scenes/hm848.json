@@ -1,0 +1,27 @@
+{
+  "scene": {
+    "scene_name": "hm3d/00848-ziup5kvtCCR",
+    "scene_id": "00848-ziup5kvtCCR/ziup5kvtCCR.basis.glb",
+    "mesh_path": "00848-ziup5kvtCCR/ziup5kvtCCR.basis.glb",
+    "has_missing_surface": false,
+    "world_up_axis": "y",
+    "asset_up_axis": "z",
+    "camera_height": 1.5,
+    "recompute_navmesh": true,
+    "init_from_navmesh": true,
+    "init_navmesh_seed": 0,
+    "navmesh_agent_radius": 0.2,
+    "navmesh_agent_height": 1.5
+  },
+  "initial_pose": {
+    "x": -0.14356490969657898,
+    "y": -6.952345848083496,
+    "z": 1.5212231874465942,
+    "yaw": 180.0,
+    "pitch": 0.0
+  },
+  "seed": 23,
+  "source_protocol": "legacy20",
+  "reference_camera_sha256": "0386e1dfed04152610b3076c143b30d58482019142ff58934632ec5ae723c92d",
+  "legacy_seed": 46
+}

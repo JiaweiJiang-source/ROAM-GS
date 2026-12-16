@@ -30,8 +30,6 @@ Jiawei Jiang¹, Haonan Zhou¹, Wendi Hu¹, Jiabei Hu¹, Yina Xiang¹, Kaiyue Zho
 
 ROAM-GS reconstructs a multi-room home from a limited number of RGB-D captures. The camera can cross a hallway without taking redundant images, then choose a view that reveals a new surface or fills a gap in the map.
 
-> **Code coming soon.** The commands below require the full source release.
-
 ## Installation
 
 Use Ubuntu 22.04 with an NVIDIA GPU, EGL, CUDA Toolkit 12.4 (`nvcc`) and Conda.
@@ -67,6 +65,8 @@ Use Ubuntu 22.04 with an NVIDIA GPU, EGL, CUDA Toolkit 12.4 (`nvcc`) and Conda.
    python run.py --help
    ```
 
+[Installation notes and troubleshooting](docs/installation.md)
+
 ## Datasets
 
 Download [HSSD](https://huggingface.co/datasets/hssd/hssd-hab), [HM3D](https://github.com/matterport/habitat-matterport-3dresearch) or [Replica](https://github.com/facebookresearch/Replica-Dataset). Place the dataset you use under `data/` and keep its original filenames and subfolders.
@@ -92,14 +92,15 @@ data/
 
 ## Reconstruct a home
 
-Use the name of a file in `configs/scenes/` without its `.json` extension as `<id>`. Use a new output directory for each run.
+Choose a [scene configuration](configs/scenes/) and use its filename without `.json` as `<id>`. Set `VIEWS` to your RGB-D capture budget. Use a new output directory for each run.
 
 ```bash
 ID="<id>"
-python run.py --scene "$ID" --output "runs/$ID"
+VIEWS=300
+python run.py --scene "$ID" --views "$VIEWS" --output "runs/$ID"
 ```
 
-HSSD and HM3D use 300 RGB-D captures, seed 23 and a checkpoint every 25 captures. Replica uses the capture budget in its scene file.
+[Planner details](docs/planner.md) · [Room inspection](docs/inspection.md)
 
 ## Evaluation
 
@@ -127,28 +128,21 @@ for O in 100 300 500; do
 done
 ```
 
-Each `summary.json` reports PSNR, surface coverage, Chamfer distance, path length and runtime. Add `--perceptual` for SSIM and LPIPS.
+Each `summary.json` reports PSNR, surface coverage, Chamfer distance, path length and runtime. Add `--perceptual` for SSIM and LPIPS. See the [experiment guide](docs/experiments.md) for evaluation without a reference cache.
 
 </details>
 
 ## Export an MP4
 
-For HSSD or HM3D, set `ID` and `RUN` below. Skip the `bash` line if you already have a completed O300 run.
+Export the latest saved checkpoint, or add `--views N` to stop at an earlier checkpoint.
 
 ```bash
-ID="<id>"
-RUN="runs/$ID-video"
-bash scripts/o300.sh "$ID" "$RUN"
+RUN="runs/<id>"
+python evaluation/replay.py --run "$RUN" --width 1600 --clean \
+  --output "$RUN/reconstruction.mp4"
 ```
 
-```bash
-python evaluation/replay.py --run "$RUN" --width 1600 --seconds 24 --clean \
-  --output "results/$ID.mp4"
-```
-
-## License
-
-The [MIT License](LICENSE) covers original ROAM-GS code only. The [Gaussian rasterizer](https://github.com/liren-jin/diff-gaussian-rasterization_2d/blob/53be5e91b2d81081ae0829d5b5c16d47b98293fb/LICENSE.md) is licensed for non-commercial research and evaluation. See [third-party notices](THIRD_PARTY.md) for the terms governing dependencies, datasets and previews.
+[Export a video with surface coverage](docs/coverage.md)
 
 ## Acknowledgements
 
@@ -160,7 +154,7 @@ ROAM-GS builds on the following projects.
 - [PyTorch3D](https://github.com/facebookresearch/pytorch3d)
 - [pixelSplat](https://github.com/dcharatan/pixelsplat)
 
-We thank the authors for sharing their code. The previews show ROAM-GS reconstructions of [HSSD](https://creativecommons.org/licenses/by-nc/4.0/) and [HM3D](https://matterport.com/legal/matterport-end-user-license-agreement-academic-use-model-data) homes.
+We thank the authors for sharing their code. The previews show ROAM-GS reconstructions of [HSSD](https://creativecommons.org/licenses/by-nc/4.0/) and [HM3D](https://matterport.com/legal/matterport-end-user-license-agreement-academic-use-model-data) homes. See [third-party notices](THIRD_PARTY.md) for dependency and dataset terms.
 
 ## Citation
 
@@ -179,5 +173,3 @@ If you find our work useful, please cite:
   url           = {https://arxiv.org/abs/2611.30802}
 }
 ```
-
-[BibTeX for citation managers (seven individual authors)](citation.bib)

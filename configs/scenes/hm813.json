@@ -1,0 +1,27 @@
+{
+  "scene": {
+    "scene_name": "hm3d/00813-svBbv1Pavdk",
+    "scene_id": "00813-svBbv1Pavdk/svBbv1Pavdk.basis.glb",
+    "mesh_path": "00813-svBbv1Pavdk/svBbv1Pavdk.basis.glb",
+    "has_missing_surface": false,
+    "world_up_axis": "y",
+    "asset_up_axis": "z",
+    "camera_height": 1.5,
+    "recompute_navmesh": true,
+    "init_from_navmesh": true,
+    "init_navmesh_seed": 0,
+    "navmesh_agent_radius": 0.2,
+    "navmesh_agent_height": 1.5
+  },
+  "initial_pose": {
+    "x": 11.06301498413086,
+    "y": -3.1017067432403564,
+    "z": 1.5775474309921265,
+    "yaw": 330.0,
+    "pitch": 0.0
+  },
+  "seed": 23,
+  "source_protocol": "legacy20",
+  "reference_camera_sha256": "ce752e0f50932f873759f0eb1c5ef7f03eb439ff40d6d0715c2944475e65dd98",
+  "legacy_seed": 46
+}

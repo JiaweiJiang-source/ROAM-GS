@@ -1,0 +1,27 @@
+{
+  "scene": {
+    "scene_name": "hm3d/00879-7Ukhou1GxYi",
+    "scene_id": "00879-7Ukhou1GxYi/7Ukhou1GxYi.basis.glb",
+    "mesh_path": "00879-7Ukhou1GxYi/7Ukhou1GxYi.basis.glb",
+    "has_missing_surface": false,
+    "world_up_axis": "y",
+    "asset_up_axis": "z",
+    "camera_height": 1.5,
+    "recompute_navmesh": true,
+    "init_from_navmesh": true,
+    "init_navmesh_seed": 0,
+    "navmesh_agent_radius": 0.2,
+    "navmesh_agent_height": 1.5
+  },
+  "initial_pose": {
+    "x": -3.1284308433532715,
+    "y": 1.0182263851165771,
+    "z": 1.6511685848236084,
+    "yaw": 150.0,
+    "pitch": 0.0
+  },
+  "seed": 23,
+  "source_protocol": "legacy20",
+  "reference_camera_sha256": "da0803c251a3f1a7180797e94c8dc1533b3d42c38230629e358cd122ba921ca5",
+  "legacy_seed": 46
+}

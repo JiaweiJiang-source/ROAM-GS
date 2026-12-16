@@ -1,6 +1,6 @@
 # Third-party software
 
-The [MIT License](LICENSE) covers original ROAM-GS code. Third-party code, datasets and visualizations remain subject to their respective terms below.
+The following notices cover third-party software, datasets and visualizations. Each component retains its own terms.
 
 | Component | Use in this project | Source and license |
 | --- | --- | --- |

@@ -1,0 +1,27 @@
+{
+  "scene": {
+    "scene_name": "hssd/102815835",
+    "scene_id": "102815835",
+    "scene_dataset_config": "hssd-hab.scene_dataset_config.json",
+    "mesh_path": "stages/102815835.glb",
+    "has_missing_surface": false,
+    "world_up_axis": "y",
+    "camera_height": 1.5,
+    "recompute_navmesh": true,
+    "init_from_navmesh": true,
+    "init_navmesh_seed": 0,
+    "navmesh_agent_radius": 0.2,
+    "navmesh_agent_height": 1.5
+  },
+  "initial_pose": {
+    "x": -3.7276604175567627,
+    "y": 5.9035868644714355,
+    "z": 1.5052907466888428,
+    "yaw": 120.0,
+    "pitch": 0.0
+  },
+  "seed": 23,
+  "source_protocol": "legacy20",
+  "reference_camera_sha256": "c0e7d1e250f7a11ccaacad879dd5a5cb81e47430c1eea6600627f2cfa0cae63d",
+  "legacy_seed": 46
+}

@@ -1,0 +1,14 @@
+physics:
+  enable: false
+  gravity: [0.0, 0.0, -10.0]
+
+sensor:
+  sensor_type: [color, depth]
+  fps: 20
+  resolution: [512, 512] # image height, width (pixels)
+  fov: [60, 60] # vertical, horizontal (degrees)
+  position: [0.0, 0.0, 0.0]
+  orientation: [0.0, 0.0, 0.0] # 90 degrees as one unit
+  normalize: true
+  depth_noise_co: 0.0
+  depth_range: [0.1, 5.0]
