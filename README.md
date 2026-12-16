@@ -15,15 +15,15 @@ Jiawei Jiang¹, Haonan Zhou¹, Wendi Hu¹, Jiabei Hu¹, Yina Xiang¹, Kaiyue Zho
 [Installation](#installation) · [Datasets](#datasets) · [Run](#reconstruct-a-home) · [Evaluation](#evaluation) · [Video export](#export-an-mp4) · [Citation](#citation)
 
 <p align="center">
-<a href="https://roamgs.github.io/#comparison"><img src="docs/assets/scenes/hs102816615.webp" width="24%" alt="Compare reconstructions · HSSD home with dark walls and a central passage"></a>
-<a href="https://roamgs.github.io/#comparison"><img src="docs/assets/scenes/hs103997643_171030747.webp" width="24%" alt="Compare reconstructions · HSSD home with a light wood living area"></a>
-<a href="https://roamgs.github.io/#comparison"><img src="docs/assets/scenes/hs103997895_171031182.webp" width="24%" alt="Compare reconstructions · HSSD home with adjoining wood-floored rooms"></a>
-<a href="https://roamgs.github.io/#comparison"><img src="docs/assets/scenes/hs102816852.webp" width="24%" alt="Compare reconstructions · HSSD home with a long, narrow floor plan"></a>
+<a href="https://roamgs.github.io/#comparison"><img src="docs/assets/scenes/hssd-1.webp" width="24%" alt="Compare reconstructions · HSSD home with dark walls and a central passage"></a>
+<a href="https://roamgs.github.io/#comparison"><img src="docs/assets/scenes/hssd-2.webp" width="24%" alt="Compare reconstructions · HSSD home with a light wood living area"></a>
+<a href="https://roamgs.github.io/#comparison"><img src="docs/assets/scenes/hssd-3.webp" width="24%" alt="Compare reconstructions · HSSD home with adjoining wood-floored rooms"></a>
+<a href="https://roamgs.github.io/#comparison"><img src="docs/assets/scenes/hssd-4.webp" width="24%" alt="Compare reconstructions · HSSD home with a long, narrow floor plan"></a>
 <br>
-<a href="https://roamgs.github.io/#comparison"><img src="docs/assets/scenes/hm824.webp" width="24%" alt="Compare reconstructions · HM3D home with a broad central living area"></a>
-<a href="https://roamgs.github.io/#comparison"><img src="docs/assets/scenes/hm829.webp" width="24%" alt="Compare reconstructions · HM3D home with a branching floor plan"></a>
-<a href="https://roamgs.github.io/#comparison"><img src="docs/assets/scenes/hm896.webp" width="24%" alt="Compare reconstructions · HM3D home with a bright, wood-floored hall"></a>
-<a href="https://roamgs.github.io/#comparison"><img src="docs/assets/scenes/hm898.webp" width="24%" alt="Compare reconstructions · HM3D home with rooms along a corridor"></a>
+<a href="https://roamgs.github.io/#comparison"><img src="docs/assets/scenes/hm3d-1.webp" width="24%" alt="Compare reconstructions · HM3D home with a broad central living area"></a>
+<a href="https://roamgs.github.io/#comparison"><img src="docs/assets/scenes/hm3d-2.webp" width="24%" alt="Compare reconstructions · HM3D home with a branching floor plan"></a>
+<a href="https://roamgs.github.io/#comparison"><img src="docs/assets/scenes/hm3d-3.webp" width="24%" alt="Compare reconstructions · HM3D home with a bright, wood-floored hall"></a>
+<a href="https://roamgs.github.io/#comparison"><img src="docs/assets/scenes/hm3d-4.webp" width="24%" alt="Compare reconstructions · HM3D home with rooms along a corridor"></a>
 </p>
 
 </div>
@@ -69,46 +69,61 @@ Use Ubuntu 22.04 with an NVIDIA GPU, EGL, CUDA Toolkit 12.4 (`nvcc`) and Conda.
 
 ## Datasets
 
-Download either dataset and keep its original folder structure. The examples below use these paths.
+Download [HSSD](https://huggingface.co/datasets/hssd/hssd-hab), [HM3D](https://github.com/matterport/habitat-matterport-3dresearch) or [Replica](https://github.com/facebookresearch/Replica-Dataset). Place the dataset you use under `data/` and keep its original filenames and subfolders.
 
-| Dataset | Example `--data-root` | Scene ID | Terms |
-| --- | --- | --- | --- |
-| [HSSD](https://huggingface.co/datasets/hssd/hssd-hab) | `data/hssd-hab/` | `hssd615` | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) |
-| [HM3D](https://github.com/matterport/habitat-matterport-3dresearch) | `data/hm3d/val/` | `hm824` | [Matterport academic use](https://matterport.com/legal/matterport-end-user-license-agreement-academic-use-model-data) |
-
-For HSSD, point `--data-root` to the folder containing `hssd-hab.scene_dataset_config.json`. For HM3D, use the parent of the scene folders.
+```text
+data/
+├── hssd/
+│   ├── hssd-hab.scene_dataset_config.json
+│   ├── scenes/*.scene_instance.json
+│   ├── stages/*.glb
+│   └── objects/
+├── hm3d/
+│   └── val/*/*.basis.glb
+└── replica/
+    └── */
+        ├── mesh.ply
+        ├── textures/
+        └── habitat/
+            ├── info_semantic.json
+            ├── mesh_semantic.ply
+            └── mesh_semantic.navmesh
+```
 
 ## Reconstruct a home
 
-The default `room-route` planner uses 300 RGB-D captures (O300), seed 23 and a checkpoint every 25 captures. Use a new output directory for each run.
+Use the name of a file in `configs/scenes/` without its `.json` extension as `<id>`. Use a new output directory for each run.
 
 ```bash
-python run.py --scene hssd615 --data-root data/hssd-hab --output runs/hssd615
+ID="<id>"
+python run.py --scene "$ID" --output "runs/$ID"
 ```
+
+HSSD and HM3D use 300 RGB-D captures, seed 23 and a checkpoint every 25 captures. Replica uses the capture budget in its scene file.
 
 ## Evaluation
 
-Collect one trajectory and measure path length and repeated travel at O100, O300 and O500.
+Measure path length and repeated travel at O100, O300 and O500 on one HSSD or HM3D trajectory.
 
 ```bash
-python run.py --scene hm813 --data-root data/hm3d/val --output runs/hm813-o500 \
-  --protocol paper10 --mode room-route --seed 23 --views 500 --checkpoints 100 300 500
-
-python evaluation/trajectory.py --run runs/hm813-o500 --views 100 300 500 \
-  --output results/hm813-o500/trajectory.json
+ID="<id>"
+RUN="runs/$ID-o500"
+python run.py --scene "$ID" --output "$RUN" --views 500 --checkpoints 100 300 500
+python evaluation/trajectory.py --run "$RUN" --views 100 300 500 \
+  --output "results/$ID-o500/trajectory.json"
 ```
 
 <details>
 <summary>Evaluate held-out views and surface geometry</summary>
 
-Set `REF` to the matching reference cache with `cameras.json`, `references/` and `reference_surface.npy`.
+Choose a scene with an `evaluation/splits/<id>.json` file. Set `REF` to the matching cache containing `cameras.json`, `references/` and `reference_surface.npy`.
 
 ```bash
-REF=/path/to/hm813/eval1600positions
+REF="/path/to/$ID/eval1600positions"
 for O in 100 300 500; do
-  python evaluation/checkpoint.py --run runs/hm813-o500 --views "$O" \
-    --test-views evaluation/splits/hm813.json --reference-root "$REF" \
-    --output "results/hm813-o500/O$O"
+  python evaluation/checkpoint.py --run "$RUN" --views "$O" \
+    --test-views "evaluation/splits/$ID.json" --reference-root "$REF" \
+    --output "results/$ID-o500/O$O"
 done
 ```
 
@@ -118,25 +133,22 @@ Each `summary.json` reports PSNR, surface coverage, Chamfer distance, path lengt
 
 ## Export an MP4
 
-To reproduce the HM3D example from the project page, first reconstruct the scene.
+For HSSD or HM3D, set `ID` and `RUN` below. Skip the `bash` line if you already have a completed O300 run.
 
 ```bash
-HM3D_ROOT=data/hm3d/val
-RUN=runs/hm824
-bash scripts/o300.sh hm824 "$HM3D_ROOT" "$RUN" --mode room-route
+ID="<id>"
+RUN="runs/$ID-video"
+bash scripts/o300.sh "$ID" "$RUN"
 ```
 
-Once the run finishes, export the video.
-
 ```bash
-python evaluation/replay.py --run "$RUN" --views 300 --width 1600 \
-  --azimuth -25 --sweep 72 --elevation 41 --cut-z 1.97 \
-  --seconds 24 --hold 3 --fps 30 --clean --output results/hm824.mp4
+python evaluation/replay.py --run "$RUN" --width 1600 --seconds 24 --clean \
+  --output "results/$ID.mp4"
 ```
 
 ## License
 
-A license for the original ROAM-GS code is pending. The [Gaussian rasterizer license](https://github.com/liren-jin/diff-gaussian-rasterization_2d/blob/53be5e91b2d81081ae0829d5b5c16d47b98293fb/LICENSE.md) permits non-commercial research and evaluation only.
+The [MIT License](LICENSE) covers original ROAM-GS code only. The [Gaussian rasterizer](https://github.com/liren-jin/diff-gaussian-rasterization_2d/blob/53be5e91b2d81081ae0829d5b5c16d47b98293fb/LICENSE.md) is licensed for non-commercial research and evaluation. See [third-party notices](THIRD_PARTY.md) for the terms governing dependencies, datasets and previews.
 
 ## Acknowledgements
 
@@ -148,18 +160,18 @@ ROAM-GS builds on the following projects.
 - [PyTorch3D](https://github.com/facebookresearch/pytorch3d)
 - [pixelSplat](https://github.com/dcharatan/pixelsplat)
 
-We thank the authors for sharing their code. The scene previews show our reconstructions of [HSSD and HM3D](#datasets) homes.
+We thank the authors for sharing their code. The previews show ROAM-GS reconstructions of [HSSD](https://creativecommons.org/licenses/by-nc/4.0/) and [HM3D](https://matterport.com/legal/matterport-end-user-license-agreement-academic-use-model-data) homes.
 
 ## Citation
 
-If you use ROAM-GS in your research, please cite our paper.
+If you find our work useful, please cite:
 
 ```bibtex
 @misc{jiang2026farlooklessactive,
   title         = {Go Far, Look Less: Active Multi-Room Reconstruction
                    with Persistent Goals and Selective Views},
-  author        = {Jiawei Jiang and Haonan Zhou and Wendi Hu and Jiabei Hu
-                   and Yina Xiang and Kaiyue Zhou and Gaoang Wang},
+  author        = {{Jiawei Jiang, Haonan Zhou, Wendi Hu, Jiabei Hu,
+                    Yina Xiang, Kaiyue Zhou, Gaoang Wang}},
   year          = {2026},
   eprint        = {2611.30802},
   archivePrefix = {arXiv},
@@ -167,3 +179,5 @@ If you use ROAM-GS in your research, please cite our paper.
   url           = {https://arxiv.org/abs/2611.30802}
 }
 ```
+
+[BibTeX for citation managers (seven individual authors)](citation.bib)
