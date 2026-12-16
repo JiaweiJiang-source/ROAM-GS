@@ -14,6 +14,20 @@ Jiawei Jiang¹, Haonan Zhou¹, Wendi Hu¹, Jiabei Hu¹, Yina Xiang¹, Kaiyue Zho
 
 [Installation](#installation) · [Datasets](#datasets) · [Run](#reconstruct-a-home) · [Evaluation](#evaluation) · [Video export](#export-an-mp4) · [Citation](#citation) · [Demo](#demo)
 
+<p align="center">
+<a href="https://roamgs.github.io/static/replays/hs102816615.mp4"><img src="docs/assets/scenes/hs102816615.webp" width="24%" alt="Watch the reconstruction of an HSSD home with dark walls and a central passage"></a>
+<a href="https://roamgs.github.io/static/replays/hs103997643_171030747.mp4"><img src="docs/assets/scenes/hs103997643_171030747.webp" width="24%" alt="Watch the reconstruction of an HSSD home with a light wood living area"></a>
+<a href="https://roamgs.github.io/static/replays/hs103997895_171031182.mp4"><img src="docs/assets/scenes/hs103997895_171031182.webp" width="24%" alt="Watch the reconstruction of an HSSD home with adjoining wood-floored rooms"></a>
+<a href="https://roamgs.github.io/static/replays/hs102816852.mp4"><img src="docs/assets/scenes/hs102816852.webp" width="24%" alt="Watch the reconstruction of an HSSD home with a long, narrow floor plan"></a>
+<br>
+<a href="https://roamgs.github.io/static/replays/hm824.mp4"><img src="docs/assets/scenes/hm824.webp" width="24%" alt="Watch the reconstruction of an HM3D home with a broad central living area"></a>
+<a href="https://roamgs.github.io/static/replays/hm829.mp4"><img src="docs/assets/scenes/hm829.webp" width="24%" alt="Watch the reconstruction of an HM3D home with a branching floor plan"></a>
+<a href="https://roamgs.github.io/static/replays/hm896.mp4"><img src="docs/assets/scenes/hm896.webp" width="24%" alt="Watch the reconstruction of an HM3D home with a bright, wood-floored hall"></a>
+<a href="https://roamgs.github.io/static/replays/hm898.mp4"><img src="docs/assets/scenes/hm898.webp" width="24%" alt="Watch the reconstruction of an HM3D home with rooms along a corridor"></a>
+<br>
+<sub>HSSD (top) · HM3D (bottom) · Select a scene for the full video.</sub>
+</p>
+
 </div>
 
 **How far should a camera travel before taking its next image?** ROAM-GS builds a 3D Gaussian map of a home from a fixed budget of RGB-D captures. The agent can keep a distant room as its goal, cross a hallway without taking redundant images, then pick a view that reveals new surfaces or improves an incomplete reconstruction. Mapping starts with the first capture and requires no pretrained ROAM-GS weights.
